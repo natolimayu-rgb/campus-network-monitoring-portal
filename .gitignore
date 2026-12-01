@@ -21,3 +21,6 @@ venv/
 # Backups
 *.backup
 *.pre-flows
+
+# macOS metadata
+.DS_Store

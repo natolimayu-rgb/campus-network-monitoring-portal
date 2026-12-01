@@ -1,0 +1,29 @@
+=== SDN DYNAMIC BLOCK AND RECOVERY TEST ===
+Mon Nov 30 05:47:38 PM CST 2026
+
+=== 1. BLOCK API ===
+API traffic blocked by SDN.
+
+=== 2. TEST API WHILE BLOCKED ===
+HTTP Status: 000
+
+=== 3. OPENFLOW BLOCK COUNTER ===
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x10, duration=690.049s, table=0, n_packets=6, n_bytes=444, priority=300,tcp,in_port=1,nw_dst=10.10.3.20,tp_dst=6379 actions=drop
+ cookie=0x10, duration=690.023s, table=0, n_packets=18, n_bytes=4728, priority=200,tcp,in_port=1,nw_dst=10.10.2.10,tp_dst=8000 actions=output:2
+ cookie=0x55, duration=5.460s, table=0, n_packets=5, n_bytes=370, priority=400,tcp,in_port=1,nw_dst=10.10.2.10,tp_dst=8000 actions=drop
+ cookie=0x0, duration=5844.487s, table=0, n_packets=138, n_bytes=30104, priority=100,in_port=1 actions=output:2
+ cookie=0x0, duration=5844.460s, table=0, n_packets=140, n_bytes=54831, priority=100,in_port=2 actions=output:1
+
+=== 4. REMOVE API BLOCK ===
+Temporary API block removed.
+
+=== 5. TEST API AFTER RECOVERY ===
+HTTP Status: 200
+
+=== FINAL OPENFLOW RULES ===
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x10, duration=690.142s, table=0, n_packets=6, n_bytes=444, priority=300,tcp,in_port=1,nw_dst=10.10.3.20,tp_dst=6379 actions=drop
+ cookie=0x10, duration=690.116s, table=0, n_packets=19, n_bytes=4802, priority=200,tcp,in_port=1,nw_dst=10.10.2.10,tp_dst=8000 actions=output:2
+ cookie=0x0, duration=5844.580s, table=0, n_packets=138, n_bytes=30104, priority=100,in_port=1 actions=output:2
+ cookie=0x0, duration=5844.553s, table=0, n_packets=141, n_bytes=54905, priority=100,in_port=2 actions=output:1

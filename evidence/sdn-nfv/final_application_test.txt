@@ -1,0 +1,16 @@
+=== COMPLETE APPLICATION VERIFICATION ===
+Mon Nov 30 08:41:37 PM CST 2026
+=== RUNNING CONTAINERS ===
+CONTAINER ID   IMAGE                          COMMAND                  CREATED       STATUS       PORTS                                         NAMES
+99827c8fc92b   campus-network-portal-api      "uvicorn main:app --…"   2 weeks ago   Up 5 hours   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   campus-api
+c057b961b720   campus-network-portal-router   "sh /start-router.sh"    2 weeks ago   Up 3 hours                                                 campus-router
+8dda82ffa016   alpine:3.22                    "sleep infinity"         2 weeks ago   Up 5 hours                                                 campus-client-test
+a48fe7c7e7bd   redis:7-alpine                 "docker-entrypoint.s…"   2 weeks ago   Up 5 hours   6379/tcp                                      campus-redis
+=== APPLICATION HEALTH ===
+{"api":"healthy","database":"connected"}
+=== APPLICATION HOME ===
+{"message":"Campus Network Monitoring Portal is running"}
+=== DATASET SUMMARY ===
+{"dataset":"CIC-IDS2017","total_flows":5000,"labels":{"BENIGN":2500,"PortScan":2500}}
+=== STORED RECORDS ===
+{"total":4,"records":[{"id":"1794812781129672293","device":"Campus-Router-1","status":"online","latency_ms":8.7},{"id":"1794846680357942331","device":"test-device","status":"maintenance","latency_ms":12.3},{"id":"1794819696490469714","device":"Campus-Switch-2","status":"online","latency_ms":5.2},{"id":"1794856638712667672","device":"Router-1","status":"healthy","latency_ms":25.0}]}

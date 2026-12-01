@@ -1,0 +1,95 @@
+=== FINAL NETWORK TOPOLOGY ===
+Mon Nov 30 08:13:08 PM CST 2026
+=== RUNNING CONTAINERS ===
+CONTAINER ID   IMAGE                          COMMAND                  CREATED       STATUS       PORTS                                         NAMES
+99827c8fc92b   campus-network-portal-api      "uvicorn main:app --…"   2 weeks ago   Up 5 hours   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   campus-api
+c057b961b720   campus-network-portal-router   "sh /start-router.sh"    2 weeks ago   Up 2 hours                                                 campus-router
+8dda82ffa016   alpine:3.22                    "sleep infinity"         2 weeks ago   Up 5 hours                                                 campus-client-test
+a48fe7c7e7bd   redis:7-alpine                 "docker-entrypoint.s…"   2 weeks ago   Up 5 hours   6379/tcp                                      campus-redis
+=== DOCKER NETWORKS ===
+NETWORK ID     NAME                                                                DRIVER                        SCOPE
+8ea035f2b9b5   bridge                                                              bridge                        local
+2fc636235070   campus-app                                                          bridge                        local
+dd97cf085187   campus-client                                                       bridge                        local
+59e48e537abe   campus-database                                                     bridge                        local
+6ae69a64530d   host                                                                host                          local
+30b4ad5af649   kathara_natolimayu-ilp61s5bqpenxfevugvfma_A_9h6292AAPjoUfuj1ryH7A   kathara/katharanp_vde:arm64   local
+0487bf199c82   kathara_natolimayu-ilp61s5bqpenxfevugvfma_B_9h6292AAPjoUfuj1ryH7A   kathara/katharanp_vde:arm64   local
+2184fbe0474a   kathara_natolimayu-ilp61s5bqpenxfevugvfma_C_9h6292AAPjoUfuj1ryH7A   kathara/katharanp_vde:arm64   local
+42cb86ba7087   kathara_natolimayu-ilp61s5bqpenxfevugvfma_D_9h6292AAPjoUfuj1ryH7A   kathara/katharanp_vde:arm64   local
+ab67f30b43e3   none                                                                null                          local
+=== SDN SWITCH ===
+f4375d8f-0469-44bf-99e1-97a136d90605
+    Bridge campus-sdn
+        fail_mode: secure
+        Port sdn-up
+            Interface sdn-up
+        Port campus-sdn
+            Interface campus-sdn
+                type: internal
+        Port sdn-client-ovs
+            Interface sdn-client-ovs
+    ovs_version: "3.7.1"
+=== OPENFLOW PORTS ===
+OFPT_FEATURES_REPLY (OF1.3) (xid=0x2): dpid:000012c5a0835042
+n_tables:254, n_buffers:0
+capabilities: FLOW_STATS TABLE_STATS PORT_STATS GROUP_STATS QUEUE_STATS
+OFPST_PORT_DESC reply (OF1.3) (xid=0x3):
+ 1(sdn-client-ovs): addr:0e:6f:fc:20:3f:1c
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ 2(sdn-up): addr:ba:10:05:26:5a:32
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ LOCAL(campus-sdn): addr:12:c5:a0:83:50:42
+     config:     0
+     state:      LIVE
+     speed: 0 Mbps now, 0 Mbps max
+OFPT_GET_CONFIG_REPLY (OF1.3) (xid=0x5): frags=normal miss_send_len=0
+=== SDN CLIENT ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+sdn-client-veth@if16 UP             10.10.1.20/24 fe80::8494:6eff:fef0:8a87/64 
+default via 10.10.1.254 dev sdn-client-veth 
+10.10.1.0/24 dev sdn-client-veth proto kernel scope link src 10.10.1.20 
+=== SDN POLICIES ===
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x10, duration=7091.058s, table=0, n_packets=0, n_bytes=0, priority=300,tcp,in_port=1,nw_dst=10.10.3.20,tp_dst=6379 actions=drop
+ cookie=0x10, duration=7091.027s, table=0, n_packets=457, n_bytes=105790, priority=200,tcp,in_port=1,nw_dst=10.10.2.10,tp_dst=8000 actions=output:2
+ cookie=0x0, duration=14569.218s, table=0, n_packets=164, n_bytes=31840, priority=100,in_port=1 actions=output:2
+ cookie=0x0, duration=14569.191s, table=0, n_packets=579, n_bytes=592238, priority=100,in_port=2 actions=output:1
+=== NFV ROUTER INTERFACES ===
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+2: eth0    inet 10.10.2.254/24 brd 10.10.2.255 scope global eth0\       valid_lft forever preferred_lft forever
+3: eth1    inet 10.10.1.254/24 brd 10.10.1.255 scope global eth1\       valid_lft forever preferred_lft forever
+4: eth2    inet 10.10.3.254/24 brd 10.10.3.255 scope global eth2\       valid_lft forever preferred_lft forever
+=== NFV FIREWALL ===
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    1    60 LOG        tcp  --  *      *       10.10.1.20           10.10.2.10           tcp dpt:8000 ctstate NEW limit: avg 10/min burst 5 LOG flags 0 level 4 prefix "SDN-NFV-HTTPS: "
+ 1971 1349K ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+    0     0 DROP       tcp  --  *      *       10.10.1.0/24         10.10.3.20           tcp dpt:6379
+  114  6840 ACCEPT     tcp  --  *      *       10.10.1.0/24         10.10.2.10           tcp dpt:8000
+    0     0 ACCEPT     tcp  --  *      *       10.10.2.10           10.10.3.20           tcp dpt:6379
+=== APPLICATION HEALTH ===
+{"api":"healthy","database":"connected"}
+=== SAVED EVIDENCE FILES ===
+total 88K
+-rw-rw-r-- 1 natolimayu natolimayu  554 Nov 30 19:56 application_goodput.txt
+-rw-rw-r-- 1 natolimayu natolimayu 1.6K Nov 30 17:47 dynamic_block_recovery.txt
+-rw-rw-r-- 1 natolimayu natolimayu 1.2K Nov 30 18:14 experiment1_baseline.txt
+-rw-rw-r-- 1 natolimayu natolimayu 1.2K Nov 30 18:14 experiment2_enabled.txt
+-rw-rw-r-- 1 natolimayu natolimayu 5.3K Nov 30 20:13 final_topology.txt
+-rw-rw-r-- 1 natolimayu natolimayu 9.6K Nov 30 18:21 integrated_traffic_evidence.txt
+-rw-rw-r-- 1 natolimayu natolimayu  614 Nov 30 17:50 nfv_failure_recovery.txt
+-rw-rw-r-- 1 natolimayu natolimayu 1.1K Nov 30 17:48 nfv_firewall.txt
+-rw-rw-r-- 1 natolimayu natolimayu 1.4K Nov 30 19:59 nfv_logging.txt
+-rw-r--r-- 1 tcpdump    tcpdump     13K Nov 30 18:19 nfv_traffic.pcap
+-rw-rw-r-- 1 natolimayu natolimayu  503 Nov 30 18:16 performance_comparison.txt
+-rw-rw-r-- 1 natolimayu natolimayu  224 Nov 30 19:57 recovery_time.txt
+-rw-rw-r-- 1 natolimayu natolimayu 1.7K Nov 30 19:14 rtt_packet_loss.txt
+-rw-r--r-- 1 tcpdump    tcpdump    6.4K Nov 30 18:19 sdn_traffic.pcap
+-rw-rw-r-- 1 natolimayu natolimayu  796 Nov 30 17:44 selective_policy_test.txt

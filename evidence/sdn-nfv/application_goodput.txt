@@ -1,0 +1,14 @@
+=== BASELINE GOODPUT ===
+Mon Nov 30 07:56:18 PM CST 2026
+HTTP 200 | Bytes: 34110 | Goodput: 1248535 B/s
+HTTP 200 | Bytes: 34110 | Goodput: 2572592 B/s
+HTTP 200 | Bytes: 34110 | Goodput: 2177604 B/s
+HTTP 200 | Bytes: 34110 | Goodput: 2186818 B/s
+HTTP 200 | Bytes: 34110 | Goodput: 2165576 B/s
+
+=== SDN + NFV GOODPUT ===
+HTTP 200 | Bytes: 34110 | Goodput: 1970992 B/s
+HTTP 200 | Bytes: 34110 | Goodput: 2315367 B/s
+HTTP 200 | Bytes: 34110 | Goodput: 2376506 B/s
+HTTP 200 | Bytes: 34110 | Goodput: 2176909 B/s
+HTTP 200 | Bytes: 34110 | Goodput: 2065895 B/s

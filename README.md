@@ -291,3 +291,7 @@ Dataset information:
 https://www.unb.ca/cic/datasets/ids-2017.html
 
 Refer to the official dataset page and associated research publication for citation information.
+
+## SDN and NFV Extension
+
+See [SDN_NFV_README.md](SDN_NFV_README.md) for the extension setup, experiments and results.

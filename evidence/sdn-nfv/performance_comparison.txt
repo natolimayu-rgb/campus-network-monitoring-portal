@@ -1,0 +1,21 @@
+=== PERFORMANCE COMPARISON ===
+
+Original Baseline
+Total requests: 30
+Successful requests: 30
+Success rate: 100.00%
+Average response time: 7.62 ms
+Median response time: 6.93 ms
+Minimum response time: 6.16 ms
+Maximum response time: 22.39 ms
+Standard deviation: 2.88 ms
+
+SDN + NFV Enabled
+Total requests: 30
+Successful requests: 30
+Success rate: 100.00%
+Average response time: 7.50 ms
+Median response time: 6.61 ms
+Minimum response time: 5.72 ms
+Maximum response time: 30.09 ms
+Standard deviation: 4.32 ms

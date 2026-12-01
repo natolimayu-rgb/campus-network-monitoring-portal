@@ -32,4 +32,13 @@ iptables -t nat -A POSTROUTING \
   -o eth0 \
   -j MASQUERADE
 
+# SDN client HTTPS monitoring
+iptables -I FORWARD 1 \
+  -s 10.10.1.20 \
+  -d 10.10.2.10 \
+  -p tcp --dport 8000 \
+  -m conntrack --ctstate NEW \
+  -m limit --limit 10/min \
+  -j LOG --log-prefix "SDN-NFV-HTTPS: "
+
 exec sleep infinity

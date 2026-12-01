@@ -1,0 +1,21 @@
+=== NFV ROUTER FAILURE AND RECOVERY ===
+Mon Nov 30 05:49:47 PM CST 2026
+
+=== 1. API BEFORE FAILURE ===
+HTTP Status: 200
+
+=== 2. STOP VIRTUAL ROUTER ===
+campus-router
+
+=== 3. API WHILE ROUTER IS DOWN ===
+HTTP Status: 000
+
+=== 4. RESTART VIRTUAL ROUTER ===
+campus-router
+
+=== 5. WAIT FOR API RECOVERY ===
+Recovery attempt 1: HTTP 200
+
+=== 6. ROUTER STATUS ===
+CONTAINER ID   IMAGE                          COMMAND                 CREATED       STATUS                  PORTS     NAMES
+c057b961b720   campus-network-portal-router   "sh /start-router.sh"   2 weeks ago   Up Less than a second             campus-router

@@ -1,0 +1,15 @@
+=== SDN SELECTIVE POLICY EVIDENCE ===
+Mon Nov 30 05:44:39 PM CST 2026
+
+=== API ACCESS TEST ===
+HTTP Status: 200
+
+=== REDIS BLOCK TEST ===
+nc: connect to 10.10.3.20 port 6379 (tcp) timed out: Operation now in progress
+
+=== OPENFLOW RULES AND COUNTERS ===
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x10, duration=508.726s, table=0, n_packets=6, n_bytes=444, priority=300,tcp,in_port=1,nw_dst=10.10.3.20,tp_dst=6379 actions=drop
+ cookie=0x10, duration=508.700s, table=0, n_packets=18, n_bytes=4728, priority=200,tcp,in_port=1,nw_dst=10.10.2.10,tp_dst=8000 actions=output:2
+ cookie=0x0, duration=5663.164s, table=0, n_packets=135, n_bytes=29978, priority=100,in_port=1 actions=output:2
+ cookie=0x0, duration=5663.137s, table=0, n_packets=137, n_bytes=54705, priority=100,in_port=2 actions=output:1

@@ -1,0 +1,72 @@
+=== SDN SWITCH PACKET CAPTURE ===
+reading from file evidence/sdn-nfv/sdn_traffic.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+18:19:26.811860 IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [S], seq 2715612030, win 64240, options [mss 1460,sackOK,TS val 1115556120 ecr 0,nop,wscale 9], length 0
+18:19:26.812404 IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [S.], seq 2777239836, ack 2715612031, win 65160, options [mss 1460,sackOK,TS val 3592904959 ecr 1115556120,nop,wscale 9], length 0
+18:19:26.812748 IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [.], ack 1, win 126, options [nop,nop,TS val 1115556121 ecr 3592904959], length 0
+18:19:26.820863 IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [P.], seq 1:1552, ack 1, win 126, options [nop,nop,TS val 1115556129 ecr 3592904959], length 1551
+18:19:26.820947 IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [.], ack 1552, win 132, options [nop,nop,TS val 3592904967 ecr 1115556129], length 0
+18:19:26.827065 IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [P.], seq 1:2454, ack 1552, win 132, options [nop,nop,TS val 3592904974 ecr 1115556129], length 2453
+18:19:26.827116 IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [.], ack 2454, win 135, options [nop,nop,TS val 1115556136 ecr 3592904974], length 0
+18:19:26.829591 IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [P.], seq 1552:1632, ack 2454, win 135, options [nop,nop,TS val 1115556138 ecr 3592904974], length 80
+18:19:26.829738 IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [P.], seq 1632:1739, ack 2454, win 135, options [nop,nop,TS val 1115556138 ecr 3592904974], length 107
+18:19:26.829777 IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [.], ack 1739, win 132, options [nop,nop,TS val 3592904976 ecr 1115556138], length 0
+18:19:26.831653 IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [P.], seq 2454:2964, ack 1739, win 132, options [nop,nop,TS val 3592904978 ecr 1115556138], length 510
+18:19:26.843843 IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [P.], seq 2964:3111, ack 1739, win 132, options [nop,nop,TS val 3592904990 ecr 1115556138], length 147
+18:19:26.843983 IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [.], ack 3111, win 147, options [nop,nop,TS val 1115556153 ecr 3592904978], length 0
+18:19:26.844928 IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [P.], seq 3111:3173, ack 1739, win 132, options [nop,nop,TS val 3592904991 ecr 1115556153], length 62
+18:19:26.845261 IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [P.], seq 1739:1763, ack 3173, win 147, options [nop,nop,TS val 1115556154 ecr 3592904991], length 24
+18:19:26.845433 IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [F.], seq 1763, ack 3173, win 147, options [nop,nop,TS val 1115556154 ecr 3592904991], length 0
+18:19:26.845434 IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [P.], seq 3173:3197, ack 1763, win 132, options [nop,nop,TS val 3592904992 ecr 1115556154], length 24
+18:19:26.845497 IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [R], seq 2715613793, win 0, length 0
+
+=== NFV ROUTER PACKET CAPTURE ===
+reading from file evidence/sdn-nfv/nfv_traffic.pcap, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144
+Warning: interface names might be incorrect
+18:19:26.811932 docker0 In  IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [S], seq 2715612030, win 64240, options [mss 1460,sackOK,TS val 1115556120 ecr 0,nop,wscale 9], length 0
+18:19:26.812242 enp0s1 Out IP 10.10.2.254.42462 > 10.10.2.10.8000: Flags [S], seq 2715612030, win 64240, options [mss 1460,sackOK,TS val 1115556120 ecr 0,nop,wscale 9], length 0
+18:19:26.812372 enp0s1 In  IP 10.10.2.10.8000 > 10.10.2.254.42462: Flags [S.], seq 2777239836, ack 2715612031, win 65160, options [mss 1460,sackOK,TS val 3592904959 ecr 1115556120,nop,wscale 9], length 0
+18:19:26.812389 docker0 Out IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [S.], seq 2777239836, ack 2715612031, win 65160, options [mss 1460,sackOK,TS val 3592904959 ecr 1115556120,nop,wscale 9], length 0
+18:19:26.812751 docker0 In  IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [.], ack 1, win 126, options [nop,nop,TS val 1115556121 ecr 3592904959], length 0
+18:19:26.812765 enp0s1 Out IP 10.10.2.254.42462 > 10.10.2.10.8000: Flags [.], ack 1, win 126, options [nop,nop,TS val 1115556121 ecr 3592904959], length 0
+18:19:26.820871 docker0 In  IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [P.], seq 1:1552, ack 1, win 126, options [nop,nop,TS val 1115556129 ecr 3592904959], length 1551
+18:19:26.820897 enp0s1 Out IP 10.10.2.254.42462 > 10.10.2.10.8000: Flags [P.], seq 1:1552, ack 1, win 126, options [nop,nop,TS val 1115556129 ecr 3592904959], length 1551
+18:19:26.820940 enp0s1 In  IP 10.10.2.10.8000 > 10.10.2.254.42462: Flags [.], ack 1552, win 132, options [nop,nop,TS val 3592904967 ecr 1115556129], length 0
+18:19:26.820945 docker0 Out IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [.], ack 1552, win 132, options [nop,nop,TS val 3592904967 ecr 1115556129], length 0
+18:19:26.827032 enp0s1 In  IP 10.10.2.10.8000 > 10.10.2.254.42462: Flags [P.], seq 1:2454, ack 1552, win 132, options [nop,nop,TS val 3592904974 ecr 1115556129], length 2453
+18:19:26.827057 docker0 Out IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [P.], seq 1:2454, ack 1552, win 132, options [nop,nop,TS val 3592904974 ecr 1115556129], length 2453
+18:19:26.827118 docker0 In  IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [.], ack 2454, win 135, options [nop,nop,TS val 1115556136 ecr 3592904974], length 0
+18:19:26.827125 enp0s1 Out IP 10.10.2.254.42462 > 10.10.2.10.8000: Flags [.], ack 2454, win 135, options [nop,nop,TS val 1115556136 ecr 3592904974], length 0
+18:19:26.829598 docker0 In  IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [P.], seq 1552:1632, ack 2454, win 135, options [nop,nop,TS val 1115556138 ecr 3592904974], length 80
+18:19:26.829616 enp0s1 Out IP 10.10.2.254.42462 > 10.10.2.10.8000: Flags [P.], seq 1552:1632, ack 2454, win 135, options [nop,nop,TS val 1115556138 ecr 3592904974], length 80
+18:19:26.829739 docker0 In  IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [P.], seq 1632:1739, ack 2454, win 135, options [nop,nop,TS val 1115556138 ecr 3592904974], length 107
+18:19:26.829750 enp0s1 Out IP 10.10.2.254.42462 > 10.10.2.10.8000: Flags [P.], seq 1632:1739, ack 2454, win 135, options [nop,nop,TS val 1115556138 ecr 3592904974], length 107
+18:19:26.829769 enp0s1 In  IP 10.10.2.10.8000 > 10.10.2.254.42462: Flags [.], ack 1739, win 132, options [nop,nop,TS val 3592904976 ecr 1115556138], length 0
+18:19:26.829774 docker0 Out IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [.], ack 1739, win 132, options [nop,nop,TS val 3592904976 ecr 1115556138], length 0
+18:19:26.831642 enp0s1 In  IP 10.10.2.10.8000 > 10.10.2.254.42462: Flags [P.], seq 2454:2964, ack 1739, win 132, options [nop,nop,TS val 3592904978 ecr 1115556138], length 510
+18:19:26.831650 docker0 Out IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [P.], seq 2454:2964, ack 1739, win 132, options [nop,nop,TS val 3592904978 ecr 1115556138], length 510
+18:19:26.843810 enp0s1 In  IP 10.10.2.10.8000 > 10.10.2.254.42462: Flags [P.], seq 2964:3111, ack 1739, win 132, options [nop,nop,TS val 3592904990 ecr 1115556138], length 147
+18:19:26.843836 docker0 Out IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [P.], seq 2964:3111, ack 1739, win 132, options [nop,nop,TS val 3592904990 ecr 1115556138], length 147
+18:19:26.843988 docker0 In  IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [.], ack 3111, win 147, options [nop,nop,TS val 1115556153 ecr 3592904978], length 0
+18:19:26.844001 enp0s1 Out IP 10.10.2.254.42462 > 10.10.2.10.8000: Flags [.], ack 3111, win 147, options [nop,nop,TS val 1115556153 ecr 3592904978], length 0
+18:19:26.844921 enp0s1 In  IP 10.10.2.10.8000 > 10.10.2.254.42462: Flags [P.], seq 3111:3173, ack 1739, win 132, options [nop,nop,TS val 3592904991 ecr 1115556153], length 62
+18:19:26.844927 docker0 Out IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [P.], seq 3111:3173, ack 1739, win 132, options [nop,nop,TS val 3592904991 ecr 1115556153], length 62
+18:19:26.845264 docker0 In  IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [P.], seq 1739:1763, ack 3173, win 147, options [nop,nop,TS val 1115556154 ecr 3592904991], length 24
+18:19:26.845270 enp0s1 Out IP 10.10.2.254.42462 > 10.10.2.10.8000: Flags [P.], seq 1739:1763, ack 3173, win 147, options [nop,nop,TS val 1115556154 ecr 3592904991], length 24
+18:19:26.845426 enp0s1 In  IP 10.10.2.10.8000 > 10.10.2.254.42462: Flags [P.], seq 3173:3197, ack 1763, win 132, options [nop,nop,TS val 3592904992 ecr 1115556154], length 24
+18:19:26.845432 docker0 Out IP 10.10.2.10.8000 > 10.10.1.20.42462: Flags [P.], seq 3173:3197, ack 1763, win 132, options [nop,nop,TS val 3592904992 ecr 1115556154], length 24
+18:19:26.845435 docker0 In  IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [F.], seq 1763, ack 3173, win 147, options [nop,nop,TS val 1115556154 ecr 3592904991], length 0
+18:19:26.845442 enp0s1 Out IP 10.10.2.254.42462 > 10.10.2.10.8000: Flags [F.], seq 1763, ack 3173, win 147, options [nop,nop,TS val 1115556154 ecr 3592904991], length 0
+18:19:26.845500 docker0 In  IP 10.10.1.20.42462 > 10.10.2.10.8000: Flags [R], seq 2715613793, win 0, length 0
+18:19:26.845508 enp0s1 Out IP 10.10.2.254.42462 > 10.10.2.10.8000: Flags [R], seq 2715613793, win 0, length 0
+
+=== FASTAPI APPLICATION LOGS ===
+INFO:     10.10.2.254:45958 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.10.2.254:45964 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.10.2.254:45976 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.10.2.254:45984 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.10.2.254:45996 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.10.2.254:46012 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.10.2.254:46024 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.10.2.254:46032 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.10.2.254:46042 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.10.2.254:42462 - "GET /health HTTP/1.1" 200 OK
